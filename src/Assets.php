@@ -28,15 +28,15 @@ use Idleberg\ViteManifest\Manifest;
 
 class Assets
 {
-    private Manifest $vm;
-
     /** @var array{action: string|null, crossorigin: bool|string, integrity: bool, priority: int|array<string, int>} */
-    private array $defaultOptions = [
+    private const array DEFAULT_OPTIONS = [
         "action" => null,
         "crossorigin" => true,
         "integrity" => true,
         "priority" => 0
     ];
+
+    private readonly Manifest $vm;
 
     public function __construct(string $manifestFile, string $basePath, string $algorithm = "sha256")
     {
@@ -86,7 +86,7 @@ class Assets
 
         // Entries can share imports and stylesheets, so tags are deduplicated across all of them
         add_action($action, function () use ($entries) {
-            $preloadTags = array_merge(...array_map(fn($entry) => $this->getPreloadTags($entry), $entries));
+            $preloadTags = array_merge(...array_map($this->getPreloadTags(...), $entries));
 
             foreach (array_unique($preloadTags) as $preloadTag) {
                 echo $preloadTag . PHP_EOL;
@@ -218,7 +218,7 @@ class Assets
     private function mergeOptions(array $options = []): array
     {
         return array_merge(
-            $this->defaultOptions,
+            self::DEFAULT_OPTIONS,
             $options
         );
     }
