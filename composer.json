@@ -23,8 +23,8 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
-        "idleberg/vite-manifest": "^2.0.1"
+        "php": ">=8.3",
+        "idleberg/vite-manifest": "^3.0.0"
     },
     "require-dev": {
         "codeception/codeception": "^5.3.3",
@@ -39,7 +39,7 @@
     },
     "scripts": {
         "format": "vendor/bin/php-cs-fixer fix ./src",
-        "lint": "php -l ./src",
+        "lint": "php -l src/*.php",
         "test": [
             "vendor/bin/phpstan analyse ./src --memory-limit=512M --level 8",
             "php -d register_argc_argv=On vendor/bin/codecept run"
